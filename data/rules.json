@@ -1,0 +1,130 @@
+{
+  "exercises": [
+    {
+      "exercise_id": "squat",
+      "name": "Barbell / Bodyweight Squat",
+      "primary_muscles": ["Quadriceps", "Glutes", "Hamstrings", "Core"],
+      "description": "Lower-body compound movement focusing on hip and knee flexion while maintaining a neutral spine.",
+      "common_faults": ["Knee valgus (knees caving inward)", "Heels lifting off the floor"],
+      "questions": [
+        {
+          "question_id": "sharp_pain",
+          "text": "Are you experiencing any sharp, severe, or sudden pain during the movement?",
+          "type": "boolean",
+          "is_followup": false
+        },
+        {
+          "question_id": "muscle_cramps",
+          "text": "Are you experiencing sudden muscle cramping or spasms?",
+          "type": "boolean",
+          "is_followup": false
+        },
+        {
+          "question_id": "knees_caving",
+          "text": "Do your knees collapse or cave inward toward each other during the descent or ascent?",
+          "type": "boolean",
+          "is_followup": false
+        },
+        {
+          "question_id": "heels_lifting",
+          "text": "Do your heels lift off the ground as you squat downward?",
+          "type": "boolean",
+          "is_followup": false
+        },
+        {
+          "question_id": "stance_narrow",
+          "text": "Follow-up: Is your foot stance narrower than shoulder-width with toes pointed straight ahead?",
+          "type": "boolean",
+          "is_followup": true
+        }
+      ]
+    },
+    {
+      "exercise_id": "pushup",
+      "name": "Push-Up",
+      "primary_muscles": ["Pectorals", "Anterior Deltoids", "Triceps", "Core"],
+      "description": "Upper-body horizontal pressing movement requiring rigid full-body plank alignment.",
+      "common_faults": ["Elbows flaring out at 90 degrees", "Hips sagging too low or piking too high"],
+      "questions": [
+        {
+          "question_id": "sharp_pain",
+          "text": "Are you experiencing any sharp, severe, or sudden pain during the movement?",
+          "type": "boolean",
+          "is_followup": false
+        },
+        {
+          "question_id": "muscle_cramps",
+          "text": "Are you experiencing sudden muscle cramping or spasms?",
+          "type": "boolean",
+          "is_followup": false
+        },
+        {
+          "question_id": "elbows_flaring",
+          "text": "Do your elbows flare outward at roughly 90 degrees from your torso (forming a 'T' shape)?",
+          "type": "boolean",
+          "is_followup": false
+        },
+        {
+          "question_id": "hips_misaligned",
+          "text": "Are your hips sagging toward the floor or piking excessively high above your shoulders?",
+          "type": "boolean",
+          "is_followup": false
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "SQUAT_KNEES_CAVING",
+      "exercise_id": "squat",
+      "severity": 2,
+      "conditions": {
+        "knees_caving": true
+      },
+      "fault": "Poor Knee Alignment (Knee Valgus)",
+      "cause": "Weak hip abductors/glute medius or lack of outward torque at the hips.",
+      "correction": "Actively push your knees outward so they stay aligned with the direction of your toes throughout both the descent and ascent.",
+      "correct_media": "squat/knees_correct.png",
+      "incorrect_media": "squat/knees_incorrect.png"
+    },
+    {
+      "rule_id": "SQUAT_HEELS_LIFTING",
+      "exercise_id": "squat",
+      "severity": 1,
+      "conditions": {
+        "heels_lifting": true
+      },
+      "fault": "Heels Lifting Off Ground",
+      "cause": "Limited ankle dorsiflexion mobility or weight shifting too far onto the toes.",
+      "correction": "Widen your stance slightly, point your toes out 15–30 degrees, and focus on sitting back into your hips while keeping mid-foot pressure.",
+      "correct_media": "squat/heels_correct.png",
+      "incorrect_media": "squat/heels_incorrect.png"
+    },
+    {
+      "rule_id": "PUSHUP_ELBOW_FLARE",
+      "exercise_id": "pushup",
+      "severity": 2,
+      "conditions": {
+        "elbows_flaring": true
+      },
+      "fault": "Excessive Elbow Flaring (90° T-Shape)",
+      "cause": "Hand placement too wide or lack of scapular depression, placing excess stress on the anterior shoulder joint.",
+      "correction": "Tuck your elbows to roughly a 30–60 degree angle from your torso (forming an arrow shape rather than a 'T').",
+      "correct_media": "pushup/elbows_correct.png",
+      "incorrect_media": "pushup/elbows_incorrect.png"
+    },
+    {
+      "rule_id": "PUSHUP_HIP_ALIGNMENT",
+      "exercise_id": "pushup",
+      "severity": 1,
+      "conditions": {
+        "hips_misaligned": true
+      },
+      "fault": "Improper Hip Alignment (Sagging or Piking)",
+      "cause": "Core and glute fatigue or improper pelvic bracing during the press.",
+      "correction": "Brace your abs and squeeze your glutes to hold your hips at the exact same height as your shoulders with a completely flat back.",
+      "correct_media": "pushup/hips_correct.png",
+      "incorrect_media": "pushup/hips_incorrect.png"
+    }
+  ]
+}

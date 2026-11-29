@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workout Form Troubleshooting Trainer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="navbar">
+    <h1>Workout Form Troubleshooting Trainer</h1>
+    <p>Rule-Based Expert System for Exercise Technique & Injury Prevention</p>
+  </header>
+
+  <main class="container">
+    <!-- Screen 1: Exercise Selection -->
+    <section id="screen-select" class="card">
+      <h2>1. Select an Exercise to Troubleshoot</h2>
+      <p class="subtitle">Choose the movement you want to evaluate.</p>
+      <div class="exercise-grid">
+        {% for ex in exercises %}
+        <button class="exercise-card" onclick="selectExercise('{{ ex.exercise_id }}')">
+          <h3>{{ ex.name }}</h3>
+          <p class="muscles">Targets: {{ ex.primary_muscles | join(', ') }}</p>
+          <p class="desc">{{ ex.description }}</p>
+        </button>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Screen 2: Diagnostic Questions -->
+    <section id="screen-questions" class="card hidden">
+      <div class="section-header">
+        <h2 id="question-title">Form Check</h2>
+        <button class="btn-secondary" onclick="resetApp()">← Change Exercise</button>
+      </div>
+      <form id="diagnostic-form" onsubmit="submitAnswers(event)">
+        <div id="questions-container"></div>
+        <button type="submit" class="btn-primary">Analyze My Form</button>
+      </form>
+    </section>
+
+    <!-- Screen 3: Results / Safety Alert / Diagnosis Report -->
+    <section id="screen-results" class="card hidden">
+      <div class="section-header">
+        <h2>Troubleshooting Results</h2>
+        <button class="btn-secondary" onclick="resetApp()">Start Over</button>
+      </div>
+      <div id="results-container"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
