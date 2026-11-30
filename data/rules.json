@@ -71,6 +71,114 @@
           "is_followup": false
         }
       ]
+    },
+    {
+      "exercise_id": "plank",
+      "name": "Plank",
+      "primary_muscles": ["Core", "Glutes", "Shoulders"],
+      "description": "Isometric core exercise focusing on maintaining a stable, neutral spine and full-body alignment.",
+      "common_faults": ["Lower back sagging toward the floor"],
+      "questions": [
+        {
+          "question_id": "sharp_pain",
+          "text": "Are you experiencing any sharp, severe, or sudden pain during the movement?",
+          "type": "boolean",
+          "is_followup": false
+        },
+        {
+          "question_id": "muscle_cramps",
+          "text": "Are you experiencing sudden muscle cramping or spasms?",
+          "type": "boolean",
+          "is_followup": false
+        },
+        {
+          "question_id": "lower_back_sagging",
+          "text": "Does your lower back arch downward toward the floor while holding a plank?",
+          "type": "boolean",
+          "is_followup": false
+        }
+      ]
+    },
+    {
+      "exercise_id": "deadlift",
+      "name": "Deadlift",
+      "primary_muscles": ["Glutes", "Hamstrings", "Spinal Erectors", "Core"],
+      "description": "Lower-body compound lifting movement using hip-hinge mechanics to lift weight from the floor.",
+      "common_faults": ["Lower back rounding while lifting"],
+      "questions": [
+        {
+          "question_id": "sharp_pain",
+          "text": "Are you experiencing any sharp, severe, or sudden pain during the movement?",
+          "type": "boolean",
+          "is_followup": false
+        },
+        {
+          "question_id": "muscle_cramps",
+          "text": "Are you experiencing sudden muscle cramping or spasms?",
+          "type": "boolean",
+          "is_followup": false
+        },
+        {
+          "question_id": "lower_back_rounding",
+          "text": "Does your lower back noticeably round while lifting the weight during a deadlift?",
+          "type": "boolean",
+          "is_followup": false
+        }
+      ]
+    },
+    {
+      "exercise_id": "benchpress",
+      "name": "Barbell Bench Press",
+      "primary_muscles": ["Pectorals", "Anterior Deltoids", "Triceps"],
+      "description": "Upper-body horizontal pressing movement involving raising and lowering a barbell while lying on a bench.",
+      "common_faults": ["Uneven barbell movement"],
+      "questions": [
+        {
+          "question_id": "sharp_pain",
+          "text": "Are you experiencing any sharp, severe, or sudden pain during the movement?",
+          "type": "boolean",
+          "is_followup": false
+        },
+        {
+          "question_id": "muscle_cramps",
+          "text": "Are you experiencing sudden muscle cramping or spasms?",
+          "type": "boolean",
+          "is_followup": false
+        },
+        {
+          "question_id": "uneven_barbell",
+          "text": "Does one side of the barbell consistently rise faster than the other during the bench press?",
+          "type": "boolean",
+          "is_followup": false
+        }
+      ]
+    },
+    {
+      "exercise_id": "pullup",
+      "name": "Pull-Up",
+      "primary_muscles": ["Latissimus Dorsi", "Biceps", "Upper Back", "Core"],
+      "description": "Upper-body vertical pulling movement involving lifting the body toward a bar with controlled technique.",
+      "common_faults": ["Excessive leg or torso swinging"],
+      "questions": [
+        {
+          "question_id": "sharp_pain",
+          "text": "Are you experiencing any sharp, severe, or sudden pain during the movement?",
+          "type": "boolean",
+          "is_followup": false
+        },
+        {
+          "question_id": "muscle_cramps",
+          "text": "Are you experiencing sudden muscle cramping or spasms?",
+          "type": "boolean",
+          "is_followup": false
+        },
+        {
+          "question_id": "excessive_swinging",
+          "text": "Do your legs or torso swing excessively while performing pull-ups?",
+          "type": "boolean",
+          "is_followup": false
+        }
+      ]
     }
   ],
   "rules": [
@@ -125,6 +233,58 @@
       "correction": "Brace your abs and squeeze your glutes to hold your hips at the exact same height as your shoulders with a completely flat back.",
       "correct_media": "pushup/hips_correct.png",
       "incorrect_media": "pushup/hips_incorrect.png"
+    },
+    {
+      "rule_id": "PLANK_LOWER_BACK_SAGGING",
+      "exercise_id": "plank",
+      "severity": 2,
+      "conditions": {
+        "lower_back_sagging": true
+      },
+      "fault": "Lower Back Sagging (Loss of Core Stability)",
+      "cause": "Possible insufficient core bracing or core fatigue while holding the plank.",
+      "correction": "Brace your core and maintain a neutral spine. Shorten the duration of the plank if you cannot maintain proper alignment.",
+      "correct_media": "plank/back_correct.png",
+      "incorrect_media": "plank/back_incorrect.png"
+    },
+    {
+      "rule_id": "DEADLIFT_LOWER_BACK_ROUNDING",
+      "exercise_id": "deadlift",
+      "severity": 2,
+      "conditions": {
+        "lower_back_rounding": true
+      },
+      "fault": "Rounded Lower Back",
+      "cause": "Possible loss of neutral spine positioning or inadequate bracing during the lift.",
+      "correction": "Reduce the weight and practice proper hip-hinge mechanics while maintaining a neutral spine before increasing the weight.",
+      "correct_media": "deadlift/back_correct.png",
+      "incorrect_media": "deadlift/back_incorrect.png"
+    },
+    {
+      "rule_id": "BENCHPRESS_UNEVEN_BARBELL",
+      "exercise_id": "benchpress",
+      "severity": 2,
+      "conditions": {
+        "uneven_barbell": true
+      },
+      "fault": "Uneven Barbell Movement",
+      "cause": "Possible strength imbalance or stability issue during the press.",
+      "correction": "Maintain an even grip width on both sides of the barbell and reduce the weight if necessary to keep the movement controlled and even.",
+      "correct_media": "benchpress/barbell_correct.png",
+      "incorrect_media": "benchpress/barbell_incorrect.png"
+    },
+    {
+      "rule_id": "PULLUP_EXCESSIVE_SWINGING",
+      "exercise_id": "pullup",
+      "severity": 1,
+      "conditions": {
+        "excessive_swinging": true
+      },
+      "fault": "Excessive Momentum (Swinging)",
+      "cause": "Possible reliance on momentum instead of controlled pulling and core engagement.",
+      "correction": "Engage your core and focus on controlled movement to reduce swinging. Use an assisted pull-up machine if necessary.",
+      "correct_media": "pullup/swinging_correct.png",
+      "incorrect_media": "pullup/swinging_incorrect.png"
     }
   ]
 }
