@@ -13,13 +13,12 @@
   </header>
 
   <main class="container">
-    <!-- Screen 1: Exercise Selection -->
     <section id="screen-select" class="card">
       <h2>1. Select an Exercise to Troubleshoot</h2>
       <p class="subtitle">Choose the movement you want to evaluate.</p>
       <div class="exercise-grid">
         {% for ex in exercises %}
-        <button class="exercise-card" onclick="selectExercise('{{ ex.exercise_id }}')">
+        <button type="button" class="exercise-card" onclick="selectExercise('{{ ex.exercise_id }}')">
           <h3>{{ ex.name }}</h3>
           <p class="muscles">Targets: {{ ex.primary_muscles | join(', ') }}</p>
           <p class="desc">{{ ex.description }}</p>
@@ -28,11 +27,10 @@
       </div>
     </section>
 
-    <!-- Screen 2: Diagnostic Questions -->
     <section id="screen-questions" class="card hidden">
       <div class="section-header">
         <h2 id="question-title">Form Check</h2>
-        <button class="btn-secondary" onclick="resetApp()">← Change Exercise</button>
+        <button type="button" class="btn-secondary" onclick="resetApp()">← Change Exercise</button>
       </div>
       <form id="diagnostic-form" onsubmit="submitAnswers(event)">
         <div id="questions-container"></div>
@@ -40,11 +38,10 @@
       </form>
     </section>
 
-    <!-- Screen 3: Results / Safety Alert / Diagnosis Report -->
     <section id="screen-results" class="card hidden">
       <div class="section-header">
         <h2>Troubleshooting Results</h2>
-        <button class="btn-secondary" onclick="resetApp()">Start Over</button>
+        <button type="button" class="btn-secondary" onclick="resetApp()">Start Over</button>
       </div>
       <div id="results-container"></div>
     </section>
