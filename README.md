@@ -1,6 +1,13 @@
 # Workout Form Troubleshooting Trainer
 Rule-based multimedia expert system for diagnosing exercise form faults and providing corrective visual guidance.
 
+## Team Members
+* **Thomas Alvarado** (Group Leader)
+* **Guilherme Beltrao Carvalheira**
+* **Kayla Pena**
+* **Thomas Speer**
+* **Vincent Zvolsky**
+
 ## Setup & Run Locally
 1. Clone the repository:
    ```bash
